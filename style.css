@@ -1,0 +1,774 @@
+/*=========================
+  1. UMUMIY SOZLAMALAR
+=========================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7f5;
+    color: #26352e;
+    line-height: 1.7;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/*=========================
+  2. HEADER VA NAVIGATSIYA
+=========================*/
+header {
+    background: #064e3b;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #facc15;
+}
+
+/*=========================
+  3. MAIN VA BO'LIMLAR
+=========================*/
+main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+main > article,
+main > section,
+main > aside {
+    background: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: #065f46;
+    font-size: 27px;
+    margin-bottom: 14px;
+}
+
+h3 {
+    color: #047857;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    color: #56645d;
+}
+
+.section-subtitle {
+    margin-bottom: 20px;
+}
+
+/* Tugmalar */
+.btn,
+.btn-small {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    background: #059669;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn {
+    padding: 11px 22px;
+    font-size: 15px;
+}
+
+.btn-small {
+    padding: 7px 14px;
+    font-size: 14px;
+}
+
+.btn:hover,
+.btn-small:hover {
+    background: #047857;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #065f46;
+    border: 2px solid #059669;
+}
+
+.btn-outline:hover {
+    background: #059669;
+    color: white;
+}
+
+.btn-gold {
+    background: #d4a017;
+    color: #1c241f;
+}
+
+.btn-gold:hover {
+    background: #eab308;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/*=========================
+  4. BIZ HAQIMIZDA (#intro)
+=========================*/
+#intro {
+    text-align: center;
+}
+
+#intro p {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hero-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+figure {
+    margin-top: 25px;
+}
+
+figure img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+figcaption {
+    color: #047857;
+    font-weight: bold;
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+/*=========================
+  5. XIZMATLAR (#services)
+=========================*/
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: #f0f8f3;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #059669;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.service-extra {
+    display: none;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #9fd3b8;
+    font-size: 14px;
+    color: #26352e;
+}
+
+.service-card.open .service-extra {
+    display: block;
+}
+
+/*=========================
+  6. MANZILLAR (#destinations)
+=========================*/
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #059669;
+    border-radius: 20px;
+    background: white;
+    color: #065f46;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #059669;
+    color: white;
+}
+
+#destinationSearch {
+    padding: 9px 14px;
+    border: 1px solid #cbd5d0;
+    border-radius: 8px;
+    font-size: 15px;
+    min-width: 220px;
+}
+
+#destinationSearch:focus {
+    outline: none;
+    border-color: #059669;
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.destination-card {
+    background: #f0f8f3;
+    padding: 22px;
+    border-radius: 12px;
+    border-bottom: 4px solid #d4a017;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    background: #e3f3e9;
+}
+
+.dest-meta {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #065f46;
+}
+
+.destination-card figure {
+    margin-top: 14px;
+}
+
+.destination-card figure img {
+    height: 180px;
+    border-radius: 10px;
+}
+
+.empty-msg {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: 600;
+    color: #b45309;
+}
+
+/*=========================
+  7. SAYOHAT PAKETLARI (#packages)
+=========================*/
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.package-card {
+    background: #064e3b;
+    padding: 28px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.3s;
+    border: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    background: #08704f;
+}
+
+.package-card.selected {
+    border-color: #facc15;
+}
+
+.package-card h3 {
+    color: #facc15;
+}
+
+.package-card p {
+    color: white;
+}
+
+.price-tag {
+    font-size: 20px;
+    font-weight: 800;
+    color: #facc15 !important;
+    margin-bottom: 10px;
+}
+
+.package-list {
+    list-style: none;
+    margin: 15px 0 20px;
+    color: #e0eee7;
+    font-size: 14px;
+    text-align: left;
+}
+
+.package-list li {
+    margin: 6px 0;
+    padding-left: 18px;
+    position: relative;
+}
+
+.package-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #facc15;
+    font-weight: bold;
+}
+
+/*=========================
+  8. MASLAHATLAR (#advice)
+=========================*/
+aside {
+    background: #eaf5ee !important;
+    border-left: 5px solid #059669;
+}
+
+.advice-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.advice-btn {
+    padding: 9px 16px;
+    border: 1px solid #059669;
+    border-radius: 8px;
+    background: white;
+    color: #065f46;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.advice-btn.active,
+.advice-btn:hover {
+    background: #059669;
+    color: white;
+}
+
+.advice-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #cce3d6;
+}
+
+/*=========================
+  9. BAND QILISH FORMASI (#booking)
+=========================*/
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full-width,
+.form-footer.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #065f46;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5d0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #059669;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 8px;
+}
+
+.total-price-box {
+    font-size: 17px;
+    color: #065f46;
+}
+
+.booking-result {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #ecfdf5;
+    border: 1px solid #059669;
+    color: #064e3b;
+}
+
+.booking-error,
+.db-alert {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #dc2626;
+    color: #991b1b;
+}
+
+/*=========================
+  10. ADMIN PANEL
+=========================*/
+.admin-login-box {
+    max-width: 460px;
+    margin: 0 auto 30px;
+}
+
+.admin-hint {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #56645d;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: #f0f8f3;
+    border-left: 5px solid #059669;
+    padding: 18px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-card span {
+    font-size: 14px;
+    color: #56645d;
+}
+
+.stat-card strong {
+    font-size: 26px;
+    color: #064e3b;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e2ece7;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-table th {
+    background: #f0f8f3;
+    color: #065f46;
+}
+
+.table-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #56645d;
+}
+
+.inline-form {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.inline-form select {
+    padding: 5px 8px;
+    border: 1px solid #cbd5d0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-yangi {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-tasdiqlandi {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-bekor-qilindi {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/*=========================
+  10. MODAL OYNA
+=========================*/
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-content {
+    background: white;
+    max-width: 500px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #56645d;
+}
+
+.modal-meta {
+    font-weight: 700;
+    color: #065f46;
+    margin-bottom: 10px;
+}
+
+.modal-actions {
+    margin-top: 20px;
+}
+
+/*=========================
+  11. FOOTER
+=========================*/
+footer {
+    background: #043c2e;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: #facc15;
+    margin-bottom: 16px;
+}
+
+footer p {
+    color: #e0eee7;
+    margin: 8px 0;
+}
+
+footer a {
+    color: #facc15;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/*=========================
+  12. TELEFON UCHUN DIZAYN
+=========================*/
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        position: static;
+    }
+
+    .brand {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    main > article,
+    main > section,
+    main > aside {
+        padding: 20px;
+    }
+
+    .services-grid,
+    .destinations-grid,
+    .packages-grid,
+    .booking-form,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+}

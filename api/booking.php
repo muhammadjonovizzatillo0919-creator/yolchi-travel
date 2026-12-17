@@ -1,0 +1,41 @@
+<?php
+/**
+ * Sayohat buyurtmasini MySQL ga saqlovchi sof PHP endpoint
+ */
+
+header('Content-Type: application/json; charset=utf-8');
+
+require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode([
+        'ok' => false,
+        'error' => "Faqat POST so'rovi qabul qilinadi.",
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+try {
+    $pdo = getDbConnection();
+
+    // JSON yoki oddiy form POST ma'lumotlarini qabul qilamiz
+    $rawInput = file_get_contents('php://input');
+    $jsonData = json_decode($rawInput, true);
+    $payload = is_array($jsonData) ? $jsonData : $_POST;
+
+    $result = createBooking($pdo, $payload);
+
+    if (!$result['ok']) {
+        http_response_code(400);
+    }
+
+    echo json_encode($result, JSON_UNESCAPED_UNICODE);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode([
+        'ok' => false,
+        'error' => "Buyurtmani saqlashda server xatoligi yuz berdi.",
+    ], JSON_UNESCAPED_UNICODE);
+}
