@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YO'LCHI | O'zbekiston bo'ylab sayohat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <a href="#intro" class="logo-container">
+                <img src="images/logo.jpg" alt="YO'LCHI logotipi" class="logo-img">
+            </a>
+            <h1>YO'LCHI - O'zbekiston bo'ylab sayohat</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#intro">Bosh sahifa</a></li>
+                <li><a href="#services">Xizmatlar</a></li>
+                <li><a href="#destinations">Manzillar</a></li>
+                <li><a href="#packages">Sayohat paketlari</a></li>
+                <li><a href="#advice">Maslahatlar</a></li>
+                <li><a href="#booking">Band qilish</a></li>
+                <li><a href="#contact">Bog'lanish</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. BOSH SAHIFA / BIZ HAQIMIZDA -->
+        <article id="intro">
+            <h2>Biz haqimizda</h2>
+            <p>
+                YO'LCHI — O'zbekiston bo'ylab sayohat va ichki turizm xizmatlarini taklif qiluvchi platforma.
+                Biz yurtdoshlarimizga mamlakatimizning go'zal tabiati, tarixiy shaharlari va diqqatga sazovor
+                joylarini kashf etishga yordam beramiz.
+            </p>
+            <div class="hero-actions">
+                <a href="#destinations" class="btn">Manzillarni ko'rish</a>
+                <a href="#booking" class="btn btn-outline">Sayohat band qilish</a>
+            </div>
+            <figure>
+                <img src="images/uzbekistan.jpg" alt="O'zbekiston manzarasi">
+                <figcaption>YO'LCHI BILAN YANGI YO'L, SAYOHAT QILIB XURSAND BO'L</figcaption>
+            </figure>
+        </article>
+
+        <!-- 2. XIZMATLAR -->
+        <section id="services">
+            <h2>Bizning xizmatlarimiz</h2>
+            <p class="section-subtitle">Kerakli xizmat turini tanlab, sayohatingizni oson rejalashtiring:</p>
+            <div class="services-grid">
+                <article class="service-card" data-service="Sayohat tashkil qilish">
+                    <h3>Sayohat tashkil qilish</h3>
+                    <p>O'zbekistonning turli hududlariga guruhli va individual sayohatlar.</p>
+                    <div class="service-extra">
+                        Tayyor marshrutlar, oilaviy turlar va jamoaviy sayohat dasturlari tuzib beriladi.
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small toggle-service-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold select-service-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="service-card" data-service="Mehmonxona band qilish">
+                    <h3>Mehmonxona band qilish</h3>
+                    <p>Sayohatchilar uchun mehmonxona, dam olish maskanlari va oromgohlar.</p>
+                    <div class="service-extra">
+                        Shahar markazidagi milliy mehmonxonalar va tog' bag'ridagi qulay dachalarni oldindan band qilamiz.
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small toggle-service-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold select-service-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="service-card" data-service="Transport xizmatlari">
+                    <h3>Transport xizmatlari</h3>
+                    <p>Sayohat uchun avtobus, avtomobil va boshqa transport xizmatlari.</p>
+                    <div class="service-extra">
+                        Konditsionerli mikroavtobuslar, yengil mashinalar va vokzal/aeroportdan kutib olish xizmati mavjud.
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small toggle-service-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold select-service-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="service-card" data-service="Gid xizmatlari">
+                    <h3>Gid xizmatlari</h3>
+                    <p>Tarixiy obidalar va diqqatga sazovor joylar bilan tanishtirish.</p>
+                    <div class="service-extra">
+                        Tajribali mahalliy gidlar har bir obida tarixi va qiziqarli rivoyatlarni so'zlab beradi.
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small toggle-service-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold select-service-btn">Tanlash</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. MANZILLAR -->
+        <section id="destinations">
+            <h2>O'zbekistonning mashhur sayohat manzillari</h2>
+
+            <div class="filter-bar">
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-filter="all">Barchasi</button>
+                    <button type="button" class="filter-btn" data-filter="tarixiy">Tarixiy shaharlar</button>
+                    <button type="button" class="filter-btn" data-filter="tabiat">Tabiat va tog'lar</button>
+                </div>
+                <input type="text" id="destinationSearch" placeholder="Shahar nomini qidiring...">
+            </div>
+
+            <div class="destinations-grid">
+                <article class="destination-card" data-category="tarixiy" data-name="Samarqand" data-days="3 kun" data-price="1 500 000 so'm" data-details="Registon maydoni, Shohi Zinda majmuasi, Amir Temur maqbarasi va Bibixonim masjidi bo'ylab ekskursiya.">
+                    <h3>Samarqand</h3>
+                    <p>Registon maydoni, Shohi Zinda va tarixiy obidalar.</p>
+                    <span class="dest-meta">3 kun • 1 500 000 so'm dan</span>
+                    <figure>
+                        <img src="images/samarqand.jpg" alt="Samarqand shahri">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="destination-card" data-category="tarixiy" data-name="Buxoro" data-days="3 kun" data-price="1 400 000 so'm" data-details="Ark qal'asi, Minorai Kalon, Labi Hovuz majmuasi va qadimiy savdo gumbazlari bo'ylab sayohat.">
+                    <h3>Buxoro</h3>
+                    <p>Ark qal'asi, Minorai Kalon va qadimiy shahar.</p>
+                    <span class="dest-meta">3 kun • 1 400 000 so'm dan</span>
+                    <figure>
+                        <img src="images/buxoro.jpg" alt="Buxoro shahri">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="destination-card" data-category="tarixiy" data-name="Xiva" data-days="2 kun" data-price="1 600 000 so'm" data-details="Ichan qal'a muzey-qo'riqxonasi, Kalta Minor, Tosh Hovli saroyi va Xorazm milliy taomlari.">
+                    <h3>Xiva</h3>
+                    <p>Ichan qal'a va qadimiy me'moriy yodgorliklar.</p>
+                    <span class="dest-meta">2 kun • 1 600 000 so'm dan</span>
+                    <figure>
+                        <img src="images/xiva.jpg" alt="Xiva shahri">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="destination-card" data-category="tarixiy" data-name="Andijon" data-days="2 kun" data-price="1 100 000 so'm" data-details="Bobur bog'i, Jome me'moriy majmuasi, Farg'ona vodiysining hunarmandchilik markazlari.">
+                    <h3>Andijon</h3>
+                    <p>Bobur merosi, tarixiy maskanlar va go'zal Farg'ona vodiysi.</p>
+                    <span class="dest-meta">2 kun • 1 100 000 so'm dan</span>
+                    <figure>
+                        <img src="images/andijon.jpg" alt="Andijon shahri">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="destination-card" data-category="tabiat" data-name="Chorvoq" data-days="2 kun" data-price="900 000 so'm" data-details="Chorvoq suv ombori, Chimyon tog'lari, Amirsoy dor yo'li va toza tog' havosida dam olish.">
+                    <h3>Chorvoq</h3>
+                    <p>Tog'lar, ko'l va tabiat qo'ynida dam olish.</p>
+                    <span class="dest-meta">2 kun • 900 000 so'm dan</span>
+                    <figure>
+                        <img src="images/chorvoq.jpg" alt="Chorvoq dam olish maskani">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+
+                <article class="destination-card" data-category="tabiat" data-name="Zomin" data-days="2 kun" data-price="950 000 so'm" data-details="Zomin milliy bog'i, archazor o'rmonlar, osma ko'prik va shifobaxsh tog' tabiati.">
+                    <h3>Zomin</h3>
+                    <p>Tog'li hududlar, milliy bog' va toza tabiat.</p>
+                    <span class="dest-meta">2 kun • 950 000 so'm dan</span>
+                    <figure>
+                        <img src="images/zomin.jpg" alt="Zomin tabiati">
+                    </figure>
+                    <div class="card-actions">
+                        <button type="button" class="btn-small details-btn">Batafsil</button>
+                        <button type="button" class="btn-small btn-gold choose-dest-btn">Tanlash</button>
+                    </div>
+                </article>
+            </div>
+            <p id="noDestinationsMsg" class="empty-msg hidden">Bu so'rov bo'yicha manzil topilmadi.</p>
+        </section>
+
+        <!-- 4. SAYOHAT PAKETLARI -->
+        <section id="packages">
+            <h2>Sayohat paketlari</h2>
+            <div class="packages-grid">
+                <article class="package-card" data-package="Ekonom" data-price="800000">
+                    <h3>Ekonom paket</h3>
+                    <p class="price-tag">800 000 so'm / kishi</p>
+                    <p>Hamyonbop narxlarda O'zbekiston bo'ylab sayohat.</p>
+                    <ul class="package-list">
+                        <li>Guruhli transport xizmati</li>
+                        <li>3 yulduzli mehmonxona</li>
+                        <li>Asosiy obidalarga kirish</li>
+                    </ul>
+                    <button type="button" class="btn btn-gold choose-package-btn">Paketni tanlash</button>
+                </article>
+
+                <article class="package-card" data-package="Standart" data-price="1500000">
+                    <h3>Standart paket</h3>
+                    <p class="price-tag">1 500 000 so'm / kishi</p>
+                    <p>Transport, mehmonxona va gid xizmatlari.</p>
+                    <ul class="package-list">
+                        <li>Qulay mikroavtobus va nonushta</li>
+                        <li>4 yulduzli mehmonxona</li>
+                        <li>Tajribali gid hamrohligi</li>
+                    </ul>
+                    <button type="button" class="btn btn-gold choose-package-btn">Paketni tanlash</button>
+                </article>
+
+                <article class="package-card" data-package="Premium" data-price="2800000">
+                    <h3>Premium paket</h3>
+                    <p class="price-tag">2 800 000 so'm / kishi</p>
+                    <p>Qulay transport, sifatli mehmonxona va individual xizmatlar.</p>
+                    <ul class="package-list">
+                        <li>Individual avtomobil va VIP kutib olish</li>
+                        <li>5 yulduzli mehmonxona va ovqatlanish</li>
+                        <li>Shaxsiy gid va maxsus dastur</li>
+                    </ul>
+                    <button type="button" class="btn btn-gold choose-package-btn">Paketni tanlash</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. MASLAHATLAR -->
+        <aside id="advice">
+            <h2>Sayohatchilar uchun tavsiyalar</h2>
+            <p class="section-subtitle">Mavzuni bosing va foydali maslahatni o'qing:</p>
+            <ul class="advice-list">
+                <li><button type="button" class="advice-btn active" data-topic="prep">Sayohatga tayyorgarlik</button></li>
+                <li><button type="button" class="advice-btn" data-topic="history">Tarixiy joylar haqida</button></li>
+                <li><button type="button" class="advice-btn" data-topic="safety">Sayohat xavfsizligi</button></li>
+                <li><button type="button" class="advice-btn" data-topic="tourism">O'zbekiston turizmi</button></li>
+            </ul>
+            <div id="adviceBox" class="advice-box">
+                <h3 id="adviceTitle">Sayohatga tayyorgarlik</h3>
+                <p id="adviceText">
+                    Sayohatdan oldin ob-havo ma'lumotini tekshiring, qulay poyabzal va mavsumga mos kiyim oling.
+                    Shaxsiy hujjatlar (pasport/ID-karta), quvvatlagich va kichik dorixona to'plamini unutmaslik tavsiya etiladi.
+                </p>
+            </div>
+        </aside>
+
+        <!-- 6. SAYOHAT BAND QILISH FORMASI -->
+        <section id="booking">
+            <h2>Sayohat band qilish</h2>
+            <p class="section-subtitle">Ma'lumotlaringizni qoldiring — tez orada siz bilan bog'lanamiz.</p>
+
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label for="fullName">Ism-familiyangiz</label>
+                    <input type="text" id="fullName" placeholder="Masalan: Ali Valiyev" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon raqamingiz</label>
+                    <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destSelect">Manzil</label>
+                    <select id="destSelect">
+                        <option value="Samarqand">Samarqand</option>
+                        <option value="Buxoro">Buxoro</option>
+                        <option value="Xiva">Xiva</option>
+                        <option value="Andijon">Andijon</option>
+                        <option value="Chorvoq">Chorvoq</option>
+                        <option value="Zomin">Zomin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="packageSelect">Sayohat paketi</label>
+                    <select id="packageSelect">
+                        <option value="Ekonom" data-price="800000">Ekonom (800 000 so'm)</option>
+                        <option value="Standart" data-price="1500000" selected>Standart (1 500 000 so'm)</option>
+                        <option value="Premium" data-price="2800000">Premium (2 800 000 so'm)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceSelect">Asosiy xizmat turi</label>
+                    <select id="serviceSelect">
+                        <option value="Sayohat tashkil qilish">Sayohat tashkil qilish</option>
+                        <option value="Mehmonxona band qilish">Mehmonxona band qilish</option>
+                        <option value="Transport xizmatlari">Transport xizmatlari</option>
+                        <option value="Gid xizmatlari">Gid xizmatlari</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="peopleCount">Sayohatchilar soni</label>
+                    <input type="number" id="peopleCount" min="1" max="50" value="1" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="notes">Qo'shimcha izoh (ixtiyoriy)</label>
+                    <textarea id="notes" rows="3" placeholder="Sana yoki maxsus istaklaringizni yozing..."></textarea>
+                </div>
+
+                <div class="form-footer full-width">
+                    <div class="total-price-box">
+                        Taxminiy jami narx: <strong id="totalPrice">1 500 000 so'm</strong>
+                    </div>
+                    <button type="submit" class="btn">Buyurtma berish</button>
+                </div>
+            </form>
+
+            <div id="bookingResult" class="booking-result hidden"></div>
+        </section>
+    </main>
+
+    <!-- MANZIL HAQIDA BATAFSIL MODAL OYNASI -->
+    <div id="destModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button type="button" id="closeModalBtn" class="modal-close" aria-label="Yopish">&times;</button>
+            <h3 id="modalTitle">Manzil nomi</h3>
+            <p id="modalMeta" class="modal-meta"></p>
+            <p id="modalDetails"></p>
+            <div class="modal-actions">
+                <button type="button" id="modalSelectBtn" class="btn btn-gold">Shu manzilni tanlash</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h2>Biz bilan bog'laning</h2>
+        <p>Manzil: O'zbekiston</p>
+        <p>Telefon: <a href="tel:+998979830919">+998 97 983 09 19</a></p>
+        <p>Email: <a href="mailto:info@yolchi.uz">info@yolchi.uz</a></p>
+        <p><a href="https://github.com/muhammadjonovizzatillo0919-creator/yolchi-travel" target="_blank" rel="noopener">GitHub kodlari (PHP + MySQL versiyasi)</a></p>
+        <p>&copy; 2026 YO'LCHI. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
