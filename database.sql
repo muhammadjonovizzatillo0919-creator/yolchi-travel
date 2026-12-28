@@ -1,5 +1,5 @@
 -- YO'LCHI - O'zbekiston bo'ylab sayohat platformasi
--- MySQL ma'lumotlar bazasi tuzilmasi va boshlang'ich ma'lumotlar
+-- MySQL / MariaDB ma'lumotlar bazasi tuzilmasi va boshlang'ich ma'lumotlar
 
 CREATE DATABASE IF NOT EXISTS yolchi_db
   CHARACTER SET utf8mb4
@@ -11,6 +11,7 @@ USE yolchi_db;
 CREATE TABLE IF NOT EXISTS services (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(150) NOT NULL,
+    price INT NOT NULL DEFAULT 0,
     short_desc VARCHAR(255) NOT NULL,
     full_desc TEXT NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS destinations (
     full_desc TEXT NOT NULL,
     days VARCHAR(50) NOT NULL,
     price INT NOT NULL,
+    max_seats INT NOT NULL DEFAULT 20,
     image_path VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -53,6 +55,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     destination_id INT NOT NULL,
     package_id INT NOT NULL,
     service_id INT NOT NULL,
+    travel_date DATE NOT NULL,
     people_count INT NOT NULL DEFAULT 1,
     total_price INT NOT NULL,
     notes TEXT NULL,
@@ -71,21 +74,30 @@ CREATE TABLE IF NOT EXISTS admins (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 7. Kirish urinishlarini cheklash jadvali
+CREATE TABLE IF NOT EXISTS login_attempts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip_address VARCHAR(45) NOT NULL UNIQUE,
+    attempts INT NOT NULL DEFAULT 0,
+    locked_until DATETIME NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Boshlang'ich xizmatlar
-INSERT INTO services (title, short_desc, full_desc) VALUES
-('Sayohat tashkil qilish', 'O''zbekistonning turli hududlariga guruhli va individual sayohatlar.', 'Tayyor marshrutlar, oilaviy turlar va jamoaviy sayohat dasturlari tuzib beriladi.'),
-('Mehmonxona band qilish', 'Sayohatchilar uchun mehmonxona, dam olish maskanlari va oromgohlar.', 'Shahar markazidagi milliy mehmonxonalar va tog'' bag''ridagi qulay dachalarni oldindan band qilamiz.'),
-('Transport xizmatlari', 'Sayohat uchun avtobus, avtomobil va boshqa transport xizmatlari.', 'Konditsionerli mikroavtobuslar, yengil mashinalar va vokzal/aeroportdan kutib olish xizmati mavjud.'),
-('Gid xizmatlari', 'Tarixiy obidalar va diqqatga sazovor joylar bilan tanishtirish.', 'Tajribali mahalliy gidlar har bir obida tarixi va qiziqarli rivoyatlarni so''zlab beradi.');
+INSERT INTO services (title, price, short_desc, full_desc) VALUES
+('Sayohat tashkil qilish', 100000, 'O''zbekistonning turli hududlariga guruhli va individual sayohatlar.', 'Tayyor marshrutlar, oilaviy turlar va jamoaviy sayohat dasturlari tuzib beriladi.'),
+('Mehmonxona band qilish', 150000, 'Sayohatchilar uchun mehmonxona, dam olish maskanlari va oromgohlar.', 'Shahar markazidagi milliy mehmonxonalar va tog'' bag''ridagi qulay dachalarni oldindan band qilamiz.'),
+('Transport xizmatlari', 200000, 'Sayohat uchun avtobus, avtomobil va boshqa transport xizmatlari.', 'Konditsionerli mikroavtobuslar, yengil mashinalar va vokzal/aeroportdan kutib olish xizmati mavjud.'),
+('Gid xizmatlari', 120000, 'Tarixiy obidalar va diqqatga sazovor joylar bilan tanishtirish.', 'Tajribali mahalliy gidlar har bir obida tarixi va qiziqarli rivoyatlarni so''zlab beradi.');
 
 -- Boshlang'ich manzillar
-INSERT INTO destinations (name, category, short_desc, full_desc, days, price, image_path) VALUES
-('Samarqand', 'tarixiy', 'Registon maydoni, Shohi Zinda va tarixiy obidalar.', 'Registon maydoni, Shohi Zinda majmuasi, Amir Temur maqbarasi va Bibixonim masjidi bo''ylab ekskursiya.', '3 kun', 1500000, 'images/samarqand.jpg'),
-('Buxoro', 'tarixiy', 'Ark qal''asi, Minorai Kalon va qadimiy shahar.', 'Ark qal''asi, Minorai Kalon, Labi Hovuz majmuasi va qadimiy savdo gumbazlari bo''ylab sayohat.', '3 kun', 1400000, 'images/buxoro.jpg'),
-('Xiva', 'tarixiy', 'Ichan qal''a va qadimiy me''moriy yodgorliklar.', 'Ichan qal''a muzey-qo''riqxonasi, Kalta Minor, Tosh Hovli saroyi va Xorazm milliy taomlari.', '2 kun', 1600000, 'images/xiva.jpg'),
-('Andijon', 'tarixiy', 'Bobur merosi, tarixiy maskanlar va go''zal Farg''ona vodiysi.', 'Bobur bog''i, Jome me''moriy majmuasi, Farg''ona vodiysining hunarmandchilik markazlari.', '2 kun', 1100000, 'images/andijon.jpg'),
-('Chorvoq', 'tabiat', 'Tog''lar, ko''l va tabiat qo''ynida dam olish.', 'Chorvoq suv ombori, Chimyon tog''lari, Amirsoy dor yo''li va toza tog'' havosida dam olish.', '2 kun', 900000, 'images/chorvoq.jpg'),
-('Zomin', 'tabiat', 'Tog''li hududlar, milliy bog'' va toza tabiat.', 'Zomin milliy bog''i, archazor o''rmonlar, osma ko''prik va shifobaxsh tog'' tabiati.', '2 kun', 950000, 'images/zomin.jpg');
+INSERT INTO destinations (name, category, short_desc, full_desc, days, price, max_seats, image_path) VALUES
+('Samarqand', 'tarixiy', 'Registon maydoni, Shohi Zinda va tarixiy obidalar.', 'Registon maydoni, Shohi Zinda majmuasi, Amir Temur maqbarasi va Bibixonim masjidi bo''ylab ekskursiya.', '3 kun', 1500000, 20, 'images/samarqand.jpg'),
+('Buxoro', 'tarixiy', 'Ark qal''asi, Minorai Kalon va qadimiy shahar.', 'Ark qal''asi, Minorai Kalon, Labi Hovuz majmuasi va qadimiy savdo gumbazlari bo''ylab sayohat.', '3 kun', 1400000, 20, 'images/buxoro.jpg'),
+('Xiva', 'tarixiy', 'Ichan qal''a va qadimiy me''moriy yodgorliklar.', 'Ichan qal''a muzey-qo''riqxonasi, Kalta Minor, Tosh Hovli saroyi va Xorazm milliy taomlari.', '2 kun', 1600000, 15, 'images/xiva.jpg'),
+('Andijon', 'tarixiy', 'Bobur merosi, tarixiy maskanlar va go''zal Farg''ona vodiysi.', 'Bobur bog''i, Jome me''moriy majmuasi, Farg''ona vodiysining hunarmandchilik markazlari.', '2 kun', 1100000, 20, 'images/andijon.jpg'),
+('Chorvoq', 'tabiat', 'Tog''lar, ko''l va tabiat qo''ynida dam olish.', 'Chorvoq suv ombori, Chimyon tog''lari, Amirsoy dor yo''li va toza tog'' havosida dam olish.', '2 kun', 900000, 25, 'images/chorvoq.jpg'),
+('Zomin', 'tabiat', 'Tog''li hududlar, milliy bog'' va toza tabiat.', 'Zomin milliy bog''i, archazor o''rmonlar, osma ko''prik va shifobaxsh tog'' tabiati.', '2 kun', 950000, 15, 'images/zomin.jpg');
 
 -- Boshlang'ich paketlar
 INSERT INTO packages (name, title, price, description, features) VALUES

@@ -26,6 +26,7 @@ const bookingSection = document.getElementById('booking');
 const destSelect = document.getElementById('destSelect');
 const packageSelect = document.getElementById('packageSelect');
 const serviceSelect = document.getElementById('serviceSelect');
+const travelDateInput = document.getElementById('travelDate');
 const peopleCountInput = document.getElementById('peopleCount');
 const totalPriceEl = document.getElementById('totalPrice');
 
@@ -57,6 +58,7 @@ serviceCards.forEach(card => {
     selectBtn.addEventListener('click', () => {
         if (serviceSelect && serviceId) {
             serviceSelect.value = serviceId;
+            updateTotalPrice();
         }
         goToBooking();
     });
@@ -81,6 +83,7 @@ function createDestinationCard(dest) {
     article.dataset.name = dest.name;
     article.dataset.days = dest.days;
     article.dataset.price = dest.price_formatted;
+    article.dataset.seats = dest.max_seats;
     article.dataset.details = dest.full_desc;
 
     const h3 = document.createElement('h3');
@@ -91,7 +94,7 @@ function createDestinationCard(dest) {
 
     const meta = document.createElement('span');
     meta.className = 'dest-meta';
-    meta.textContent = dest.days + ' • ' + dest.price_formatted + ' dan';
+    meta.textContent = dest.days + ' • ' + dest.price_formatted + ' dan • ' + dest.max_seats + " o'rin";
 
     const figure = document.createElement('figure');
     const img = document.createElement('img');
@@ -186,7 +189,7 @@ if (destinationsGrid) {
         if (event.target.classList.contains('details-btn')) {
             modalSelectedDestId = card.dataset.id;
             modalTitle.textContent = card.dataset.name;
-            modalMeta.textContent = card.dataset.days + ' • ' + card.dataset.price + ' dan';
+            modalMeta.textContent = card.dataset.days + ' • ' + card.dataset.price + " dan • " + card.dataset.seats + " o'rin";
             modalDetails.textContent = card.dataset.details;
             destModal.classList.remove('hidden');
         }
@@ -225,16 +228,23 @@ if (modalSelectBtn) {
 }
 
 // ============================================
-// 4. SAYOHAT PAKETLARI VA NARX HISOBLASH
+// 4. SAYOHAT PAKETLARI, XIZMAT VA NARX HISOBLASH
 // ============================================
 const packageCards = document.querySelectorAll('.package-card');
 
 function updateTotalPrice() {
     if (!packageSelect || !packageSelect.options.length || !peopleCountInput || !totalPriceEl) return;
-    const selectedOption = packageSelect.options[packageSelect.selectedIndex];
-    const unitPrice = Number(selectedOption.dataset.price) || 0;
-    const peopleCount = Math.max(1, Number(peopleCountInput.value) || 1);
-    totalPriceEl.textContent = formatSom(unitPrice * peopleCount);
+    const selectedPkg = packageSelect.options[packageSelect.selectedIndex];
+    const pkgPrice = Number(selectedPkg.dataset.price) || 0;
+
+    let servicePrice = 0;
+    if (serviceSelect && serviceSelect.options.length) {
+        const selectedSrv = serviceSelect.options[serviceSelect.selectedIndex];
+        servicePrice = Number(selectedSrv.dataset.price) || 0;
+    }
+
+    const peopleCount = Math.max(1, parseInt(peopleCountInput.value, 10) || 1);
+    totalPriceEl.textContent = formatSom((pkgPrice + servicePrice) * peopleCount);
 }
 
 function highlightSelectedPackage(packageId) {
@@ -263,12 +273,17 @@ if (packageSelect) {
         updateTotalPrice();
     });
     highlightSelectedPackage(packageSelect.value);
-    updateTotalPrice();
+}
+
+if (serviceSelect) {
+    serviceSelect.addEventListener('change', updateTotalPrice);
 }
 
 if (peopleCountInput) {
     peopleCountInput.addEventListener('input', updateTotalPrice);
 }
+
+updateTotalPrice();
 
 // ============================================
 // 5. MASLAHATLAR BO'LIMI
@@ -297,13 +312,15 @@ if (bookingForm && bookingResult) {
     bookingForm.addEventListener('submit', async event => {
         event.preventDefault();
 
+        const rawPeople = peopleCountInput.value.trim();
         const payload = {
             full_name: document.getElementById('fullName').value.trim(),
             phone: document.getElementById('phone').value.trim(),
             destination_id: Number(destSelect.value),
             package_id: Number(packageSelect.value),
             service_id: Number(serviceSelect.value),
-            people_count: Math.max(1, Number(peopleCountInput.value) || 1),
+            travel_date: travelDateInput ? travelDateInput.value : '',
+            people_count: Number(rawPeople),
             notes: document.getElementById('notes').value.trim()
         };
 
@@ -338,17 +355,22 @@ if (bookingForm && bookingResult) {
             const summary = document.createElement('p');
             summary.textContent =
                 b.full_name + " (" + b.phone + "), siz " + b.destination + " manziliga " +
-                b.package + " paketi (" + b.service + ", " + b.people_count + " kishi) uchun ariza qoldirdingiz. " +
-                "Jami narx: " + b.total_price_formatted + ". Operatorimiz tez orada bog'lanadi.";
+                b.travel_date + " sanasi uchun " + b.package + " paketi (" + b.service + ", " +
+                b.people_count + " kishi) buyurtma berdingiz. Jami narx: " + b.total_price_formatted +
+                ". Qolgan bo'sh joylar: " + b.remaining_seats + " ta.";
 
             bookingResult.appendChild(heading);
             bookingResult.appendChild(summary);
             bookingResult.classList.remove('hidden');
 
             const currentPkgId = packageSelect.value;
+            const currentSrvId = serviceSelect.value;
+            const currentDate = travelDateInput ? travelDateInput.value : '';
             bookingForm.reset();
             peopleCountInput.value = 1;
             packageSelect.value = currentPkgId;
+            serviceSelect.value = currentSrvId;
+            if (travelDateInput && currentDate) travelDateInput.value = currentDate;
             highlightSelectedPackage(currentPkgId);
             updateTotalPrice();
         } catch (err) {

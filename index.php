@@ -10,6 +10,8 @@ $destinations = [];
 $packages = [];
 $adviceList = [];
 $bookingFallbackResult = null;
+$todayDate = date('Y-m-d');
+$defaultTravelDate = date('Y-m-d', strtotime('+1 day'));
 
 try {
     $database = new Database();
@@ -101,6 +103,7 @@ try {
                 <?php foreach ($services as $service): ?>
                     <article class="service-card" data-service-id="<?= (int) $service['id'] ?>" data-service="<?= e($service['title']) ?>">
                         <h3><?= e($service['title']) ?></h3>
+                        <span class="dest-meta">+<?= e(formatPrice((int) $service['price'])) ?> / kishi</span>
                         <p><?= e($service['short_desc']) ?></p>
                         <div class="service-extra">
                             <?= e($service['full_desc']) ?>
@@ -136,11 +139,12 @@ try {
                         data-name="<?= e($dest['name']) ?>"
                         data-days="<?= e($dest['days']) ?>"
                         data-price="<?= e(formatPrice((int) $dest['price'])) ?>"
+                        data-seats="<?= (int) $dest['max_seats'] ?>"
                         data-details="<?= e($dest['full_desc']) ?>"
                     >
                         <h3><?= e($dest['name']) ?></h3>
                         <p><?= e($dest['short_desc']) ?></p>
-                        <span class="dest-meta"><?= e($dest['days']) ?> • <?= e(formatPrice((int) $dest['price'])) ?> dan</span>
+                        <span class="dest-meta"><?= e($dest['days']) ?> • <?= e(formatPrice((int) $dest['price'])) ?> dan • <?= (int) $dest['max_seats'] ?> o'rin</span>
                         <figure>
                             <img src="<?= e($dest['image_path']) ?>" alt="<?= e($dest['name']) ?> shahri">
                         </figure>
@@ -222,7 +226,7 @@ try {
                     <label for="destSelect">Manzil</label>
                     <select id="destSelect" name="destination_id" required>
                         <?php foreach ($destinations as $dest): ?>
-                            <option value="<?= (int) $dest['id'] ?>"><?= e($dest['name']) ?></option>
+                            <option value="<?= (int) $dest['id'] ?>"><?= e($dest['name']) ?> (<?= (int) $dest['max_seats'] ?> o'rin)</option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -247,14 +251,21 @@ try {
                     <label for="serviceSelect">Asosiy xizmat turi</label>
                     <select id="serviceSelect" name="service_id" required>
                         <?php foreach ($services as $service): ?>
-                            <option value="<?= (int) $service['id'] ?>"><?= e($service['title']) ?></option>
+                            <option value="<?= (int) $service['id'] ?>" data-price="<?= (int) $service['price'] ?>">
+                                <?= e($service['title']) ?> (+<?= e(formatPrice((int) $service['price'])) ?>)
+                            </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="peopleCount">Sayohatchilar soni</label>
-                    <input type="number" id="peopleCount" name="people_count" min="1" max="50" value="1" required>
+                    <label for="travelDate">Sayohat sanasi</label>
+                    <input type="date" id="travelDate" name="travel_date" min="<?= e($todayDate) ?>" value="<?= e($defaultTravelDate) ?>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="peopleCount">Sayohatchilar soni (1–50)</label>
+                    <input type="number" id="peopleCount" name="people_count" min="1" max="50" step="1" value="1" required>
                 </div>
 
                 <div class="form-group full-width">
@@ -264,7 +275,7 @@ try {
 
                 <div class="form-footer full-width">
                     <div class="total-price-box">
-                        Taxminiy jami narx: <strong id="totalPrice">1 500 000 so'm</strong>
+                        Taxminiy jami narx (paket + xizmat): <strong id="totalPrice">1 600 000 so'm</strong>
                     </div>
                     <button type="submit" name="submit_booking" value="1" class="btn">Buyurtma berish</button>
                 </div>
@@ -277,8 +288,9 @@ try {
                         <h3>Buyurtma #<?= (int) $b['id'] ?> muvaffaqiyatli saqlandi!</h3>
                         <p>
                             <?= e($b['full_name']) ?> (<?= e($b['phone']) ?>), siz <?= e($b['destination']) ?> manziliga
-                            <?= e($b['package']) ?> paketi (<?= e($b['service']) ?>, <?= (int) $b['people_count'] ?> kishi)
-                            uchun buyurtma berdingiz. Jami narx: <?= e($b['total_price_formatted']) ?>.
+                            <?= e($b['travel_date']) ?> sanasi uchun <?= e($b['package']) ?> paketi
+                            (<?= e($b['service']) ?>, <?= (int) $b['people_count'] ?> kishi) buyurtma berdingiz.
+                            Jami narx: <?= e($b['total_price_formatted']) ?>.
                         </p>
                     <?php else: ?>
                         <h3>Xatolik</h3>

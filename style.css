@@ -648,6 +648,51 @@ aside {
     color: #991b1b;
 }
 
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.admin-tab {
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: #f0f8f3;
+    color: #065f46;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #cce3d6;
+    transition: 0.2s;
+}
+
+.admin-tab.active,
+.admin-tab:hover {
+    background: #059669;
+    color: white;
+    border-color: #059669;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.search-row input[type="text"],
+.search-row select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5d0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-row input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+}
+
 /*=========================
   10. MODAL OYNA
 =========================*/

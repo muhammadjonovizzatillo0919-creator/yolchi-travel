@@ -1,6 +1,6 @@
 <?php
 /**
- * BookingModel klassi — Buyurtmalar (bron) bilan MySQL CRUD amallari
+ * BookingModel klassi — Buyurtmalar (bron) bilan MySQL CRUD, qidiruv va band joylar nazorati
  */
 
 class BookingModel
@@ -23,13 +23,14 @@ class BookingModel
         int $destinationId,
         int $packageId,
         int $serviceId,
+        string $travelDate,
         int $peopleCount,
         int $totalPrice,
         ?string $notes
     ): int {
         $stmt = $this->pdo->prepare("
-            INSERT INTO bookings (full_name, phone, destination_id, package_id, service_id, people_count, total_price, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO bookings (full_name, phone, destination_id, package_id, service_id, travel_date, people_count, total_price, notes)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
         $stmt->execute([
             $fullName,
@@ -37,6 +38,7 @@ class BookingModel
             $destinationId,
             $packageId,
             $serviceId,
+            $travelDate,
             $peopleCount,
             $totalPrice,
             $notes,
@@ -46,9 +48,9 @@ class BookingModel
     }
 
     /**
-     * Barcha buyurtmalarni bog'langan jadvallar bilan birga oladi.
+     * Buyurtmalarni qidiruv so'zi va holati bo'yicha filtrlab oladi.
      */
-    public function getAll(): array
+    public function getAll(string $search = '', string $statusFilter = 'all'): array
     {
         $sql = "
             SELECT
@@ -58,6 +60,7 @@ class BookingModel
                 d.name AS destination_name,
                 p.name AS package_name,
                 s.title AS service_title,
+                b.travel_date,
                 b.people_count,
                 b.total_price,
                 b.notes,
@@ -67,10 +70,45 @@ class BookingModel
             INNER JOIN destinations d ON b.destination_id = d.id
             INNER JOIN packages p ON b.package_id = p.id
             INNER JOIN services s ON b.service_id = s.id
-            ORDER BY b.created_at DESC, b.id DESC
+            WHERE 1=1
         ";
+        $params = [];
 
-        return $this->pdo->query($sql)->fetchAll();
+        if (in_array($statusFilter, self::ALLOWED_STATUSES, true)) {
+            $sql .= " AND b.status = ?";
+            $params[] = $statusFilter;
+        }
+
+        $search = trim($search);
+        if ($search !== '') {
+            $sql .= " AND (b.full_name LIKE ? OR b.phone LIKE ? OR d.name LIKE ? OR b.notes LIKE ?)";
+            $like = '%' . $search . '%';
+            $params[] = $like;
+            $params[] = $like;
+            $params[] = $like;
+            $params[] = $like;
+        }
+
+        $sql .= " ORDER BY b.created_at DESC, b.id DESC";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Tanlangan manzil va sana uchun faol (bekor qilinmagan) buyurtmalarni oladi.
+     */
+    public function getActiveForDestinationDate(int $destinationId, string $travelDate): array
+    {
+        $stmt = $this->pdo->prepare("
+            SELECT id, phone, package_id, service_id, people_count
+            FROM bookings
+            WHERE destination_id = ? AND travel_date = ? AND status != 'Bekor qilindi'
+        ");
+        $stmt->execute([$destinationId, $travelDate]);
+
+        return $stmt->fetchAll();
     }
 
     /**
@@ -85,7 +123,7 @@ class BookingModel
         $stmt = $this->pdo->prepare("UPDATE bookings SET status = ? WHERE id = ?");
         $stmt->execute([$status, $bookingId]);
 
-        return $stmt->rowCount() > 0;
+        return true;
     }
 
     /**
@@ -104,7 +142,7 @@ class BookingModel
     }
 
     /**
-     * Buyurtmalar ro'yxatidan oddiy statistika hisoblaydi.
+     * Buyurtmalar ro'yxatidan statistika hisoblaydi.
      */
     public function calculateStats(array $bookings): array
     {
@@ -115,12 +153,14 @@ class BookingModel
             if ($row['status'] === 'Yangi') {
                 $newCount++;
             }
-            $travelersCount += (int) $row['people_count'];
+            if ($row['status'] !== 'Bekor qilindi') {
+                $travelersCount += (int) $row['people_count'];
+            }
         }
 
         return [
-            'total_bookings' => count($bookings),
-            'new_bookings'   => $newCount,
+            'total_bookings'  => count($bookings),
+            'new_bookings'    => $newCount,
             'total_travelers' => $travelersCount,
         ];
     }
