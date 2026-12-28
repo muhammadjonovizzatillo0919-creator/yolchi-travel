@@ -1,6 +1,6 @@
 <?php
 /**
- * Manzillarni MySQL dan filtrlab JSON qaytaruvchi sof PHP endpoint
+ * Manzillarni MySQL dan filtrlab JSON qaytaruvchi sof PHP OOP endpoint
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -9,11 +9,14 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 try {
-    $pdo = getDbConnection();
+    $database = new Database();
+    $pdo = $database->getConnection();
+    $catalog = new TravelCatalog($pdo);
+
     $category = isset($_GET['category']) ? (string) $_GET['category'] : 'all';
     $search = isset($_GET['q']) ? (string) $_GET['q'] : '';
 
-    $destinations = getDestinations($pdo, $category, $search);
+    $destinations = $catalog->getDestinations($category, $search);
 
     foreach ($destinations as &$dest) {
         $dest['price_formatted'] = formatPrice((int) $dest['price']);

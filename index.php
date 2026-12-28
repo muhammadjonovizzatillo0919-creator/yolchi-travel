@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/functions.php';
 
@@ -10,17 +12,27 @@ $adviceList = [];
 $bookingFallbackResult = null;
 
 try {
-    $pdo = getDbConnection();
+    $database = new Database();
+    $pdo = $database->getConnection();
+    $catalog = new TravelCatalog($pdo);
+    $bookingController = new BookingController($pdo);
 
-    // Agar JavaScript o'chirilgan bo'lsa, oddiy POST orqali ham buyurtma qabul qilish
+    // JavaScript o'chirilgan bo'lsa, oddiy POST orqali ham buyurtma qabul qilish
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_booking'])) {
-        $bookingFallbackResult = createBooking($pdo, $_POST);
+        if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
+            $bookingFallbackResult = [
+                'ok'    => false,
+                'error' => "Xavfsizlik tekshiruvi (CSRF token) muvaffaqiyatsiz tugadi. Sahifani yangilab qayta urinib ko'ring.",
+            ];
+        } else {
+            $bookingFallbackResult = $bookingController->store($_POST);
+        }
     }
 
-    $services = getServices($pdo);
-    $destinations = getDestinations($pdo);
-    $packages = getPackages($pdo);
-    $adviceList = getAdviceList($pdo);
+    $services = $catalog->getServices();
+    $destinations = $catalog->getDestinations();
+    $packages = $catalog->getPackages();
+    $adviceList = $catalog->getAdviceList();
 } catch (Throwable $e) {
     $dbError = "Ma'lumotlar bazasiga ulanib bo'lmadi. Iltimos, XAMPP da MySQL serveri yoqilganligini tekshiring.";
 }
@@ -195,6 +207,7 @@ try {
             <p class="section-subtitle">Ma'lumotlaringizni qoldiring — buyurtma ma'lumotlar bazasiga saqlanadi.</p>
 
             <form id="bookingForm" class="booking-form" method="POST" action="#booking">
+                <?= Csrf::field() ?>
                 <div class="form-group">
                     <label for="fullName">Ism-familiyangiz</label>
                     <input type="text" id="fullName" name="full_name" placeholder="Masalan: Ali Valiyev" required>

@@ -7,74 +7,41 @@ require_once __DIR__ . '/includes/functions.php';
 $error = null;
 $success = null;
 $bookings = [];
-$pdo = null;
+$stats = ['total_bookings' => 0, 'new_bookings' => 0, 'total_travelers' => 0];
+$isLoggedIn = false;
+$adminUsername = '';
 
 try {
-    $pdo = getDbConnection();
+    $database = new Database();
+    $pdo = $database->getConnection();
+    $adminController = new AdminController($pdo);
 
-    // Chiqish (Logout)
     if (isset($_GET['logout'])) {
-        session_destroy();
+        $adminController->logout();
         header('Location: admin.php');
         exit;
     }
 
-    // Kirish (Login)
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_submit'])) {
-        $username = trim((string) ($_POST['username'] ?? ''));
-        $password = (string) ($_POST['password'] ?? '');
-
-        $stmt = $pdo->prepare("SELECT id, username, password_hash FROM admins WHERE username = ?");
-        $stmt->execute([$username]);
-        $admin = $stmt->fetch();
-
-        if ($admin && password_verify($password, $admin['password_hash'])) {
-            $_SESSION['admin_id'] = (int) $admin['id'];
-            $_SESSION['admin_username'] = $admin['username'];
-            header('Location: admin.php');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $actionResult = $adminController->handlePost($_POST);
+        if (!empty($actionResult['redirect'])) {
+            header('Location: ' . $actionResult['redirect']);
             exit;
-        } else {
-            $error = "Login yoki parol noto'g'ri.";
         }
+        $error = $actionResult['error'] ?? null;
+        $success = $actionResult['success'] ?? null;
     }
 
-    // Agar admin tizimga kirgan bo'lsa, buyurtmalarni boshqarish amallari
-    if (!empty($_SESSION['admin_id'])) {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
-            $bookingId = (int) ($_POST['booking_id'] ?? 0);
-            $newStatus = (string) ($_POST['status'] ?? '');
-            $allowedStatuses = ['Yangi', 'Tasdiqlandi', 'Bekor qilindi'];
+    $isLoggedIn = $adminController->isLoggedIn();
+    $adminUsername = $adminController->getUsername();
 
-            if ($bookingId > 0 && in_array($newStatus, $allowedStatuses, true)) {
-                $stmt = $pdo->prepare("UPDATE bookings SET status = ? WHERE id = ?");
-                $stmt->execute([$newStatus, $bookingId]);
-                $success = "Buyurtma #$bookingId holati yangilandi.";
-            }
-        }
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_booking'])) {
-            $bookingId = (int) ($_POST['booking_id'] ?? 0);
-            if ($bookingId > 0) {
-                $stmt = $pdo->prepare("DELETE FROM bookings WHERE id = ?");
-                $stmt->execute([$bookingId]);
-                $success = "Buyurtma #$bookingId o'chirildi.";
-            }
-        }
-
-        $bookings = getAllBookings($pdo);
+    if ($isLoggedIn) {
+        $dashboard = $adminController->getDashboardData();
+        $bookings = $dashboard['bookings'];
+        $stats = $dashboard['stats'];
     }
 } catch (Throwable $e) {
     $error = "Ma'lumotlar bazasi bilan bog'lanib bo'lmadi. XAMPP da MySQL yoqilganligini tekshiring.";
-}
-
-$totalBookings = count($bookings);
-$newBookings = 0;
-$totalTravelers = 0;
-foreach ($bookings as $b) {
-    if ($b['status'] === 'Yangi') {
-        $newBookings++;
-    }
-    $totalTravelers += (int) $b['people_count'];
 }
 ?>
 <!DOCTYPE html>
@@ -96,8 +63,8 @@ foreach ($bookings as $b) {
         <nav>
             <ul>
                 <li><a href="index.php">Saytga qaytish</a></li>
-                <?php if (!empty($_SESSION['admin_id'])): ?>
-                    <li><a href="admin.php?logout=1">Chiqish (<?= e($_SESSION['admin_username']) ?>)</a></li>
+                <?php if ($isLoggedIn): ?>
+                    <li><a href="admin.php?logout=1">Chiqish (<?= e($adminUsername) ?>)</a></li>
                 <?php endif; ?>
             </ul>
         </nav>
@@ -112,11 +79,12 @@ foreach ($bookings as $b) {
             <div class="booking-result" style="margin-bottom: 20px;"><?= e($success) ?></div>
         <?php endif; ?>
 
-        <?php if (empty($_SESSION['admin_id'])): ?>
+        <?php if (!$isLoggedIn): ?>
             <section class="admin-login-box">
                 <h2>Tizimga kirish</h2>
                 <p class="section-subtitle">Buyurtmalarni ko'rish va boshqarish uchun admin hisobiga kiring.</p>
                 <form method="POST" action="admin.php" class="booking-form" style="grid-template-columns: 1fr;">
+                    <?= Csrf::field() ?>
                     <div class="form-group">
                         <label for="username">Foydalanuvchi nomi</label>
                         <input type="text" id="username" name="username" placeholder="admin" required>
@@ -137,15 +105,15 @@ foreach ($bookings as $b) {
                 <div class="stats-grid">
                     <div class="stat-card">
                         <span>Jami buyurtmalar</span>
-                        <strong><?= $totalBookings ?></strong>
+                        <strong><?= (int) $stats['total_bookings'] ?></strong>
                     </div>
                     <div class="stat-card">
                         <span>Yangi buyurtmalar</span>
-                        <strong><?= $newBookings ?></strong>
+                        <strong><?= (int) $stats['new_bookings'] ?></strong>
                     </div>
                     <div class="stat-card">
                         <span>Jami sayohatchilar</span>
-                        <strong><?= $totalTravelers ?></strong>
+                        <strong><?= (int) $stats['total_travelers'] ?></strong>
                     </div>
                 </div>
             </section>
@@ -194,16 +162,25 @@ foreach ($bookings as $b) {
                                             </span>
                                         </td>
                                         <td>
-                                            <form method="POST" action="admin.php" class="inline-form">
-                                                <input type="hidden" name="booking_id" value="<?= (int) $row['id'] ?>">
-                                                <select name="status">
-                                                    <option value="Yangi" <?= $row['status'] === 'Yangi' ? 'selected' : '' ?>>Yangi</option>
-                                                    <option value="Tasdiqlandi" <?= $row['status'] === 'Tasdiqlandi' ? 'selected' : '' ?>>Tasdiqlandi</option>
-                                                    <option value="Bekor qilindi" <?= $row['status'] === 'Bekor qilindi' ? 'selected' : '' ?>>Bekor qilindi</option>
-                                                </select>
-                                                <button type="submit" name="update_status" value="1" class="btn-small">Saqlash</button>
-                                                <button type="submit" name="delete_booking" value="1" class="btn-small btn-danger" onclick="return confirm('Buyurtmani o\'chirmoqchimisiz?')">O'chirish</button>
-                                            </form>
+                                            <div class="inline-form">
+                                                <form method="POST" action="admin.php" class="inline-form">
+                                                    <?= Csrf::field() ?>
+                                                    <input type="hidden" name="booking_id" value="<?= (int) $row['id'] ?>">
+                                                    <select name="status">
+                                                        <?php foreach (BookingModel::ALLOWED_STATUSES as $statusOption): ?>
+                                                            <option value="<?= e($statusOption) ?>" <?= $row['status'] === $statusOption ? 'selected' : '' ?>>
+                                                                <?= e($statusOption) ?>
+                                                            </option>
+                                                        <?php endforeach; ?>
+                                                    </select>
+                                                    <button type="submit" name="update_status" value="1" class="btn-small">Saqlash</button>
+                                                </form>
+                                                <form method="POST" action="admin.php" class="inline-form">
+                                                    <?= Csrf::field() ?>
+                                                    <input type="hidden" name="booking_id" value="<?= (int) $row['id'] ?>">
+                                                    <button type="submit" name="delete_booking" value="1" class="btn-small btn-danger" onclick="return confirm('Buyurtmani o\'chirmoqchimisiz?')">O'chirish</button>
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

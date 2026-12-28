@@ -1,6 +1,6 @@
 <?php
 /**
- * Sayohat buyurtmasini MySQL ga saqlovchi sof PHP endpoint
+ * Sayohat buyurtmasini MySQL ga saqlovchi sof PHP OOP endpoint
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -18,14 +18,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 try {
-    $pdo = getDbConnection();
+    $database = new Database();
+    $pdo = $database->getConnection();
+    $controller = new BookingController($pdo);
 
     // JSON yoki oddiy form POST ma'lumotlarini qabul qilamiz
     $rawInput = file_get_contents('php://input');
     $jsonData = json_decode($rawInput, true);
     $payload = is_array($jsonData) ? $jsonData : $_POST;
 
-    $result = createBooking($pdo, $payload);
+    $result = $controller->store($payload);
 
     if (!$result['ok']) {
         http_response_code(400);
